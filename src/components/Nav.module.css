@@ -1,0 +1,104 @@
+.bar {
+  position: fixed;
+  z-index: 20;
+  inset: 0 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 60px;
+  padding: 0 var(--gutter);
+  background: var(--navy);
+}
+.progress {
+  position: absolute;
+  inset: auto 0 0;
+  height: 3px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+}
+
+.bug {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 100%;
+  text-decoration: none;
+  font-family: var(--display);
+  font-size: 1.35rem;
+  font-weight: 800;
+  font-stretch: 62%;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.stripes {
+  width: 30px;
+  height: 30px;
+  background: repeating-linear-gradient(90deg, var(--garnet) 0 6px, #1b5fd0 6px 12px);
+}
+.name { color: var(--gold); }
+
+.links { display: flex; align-items: center; height: 100%; }
+.links a {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  padding: 0 clamp(9px, 1.05vw, 16px);
+  font-size: 1rem;
+  font-weight: 550;
+  color: var(--gold-soft);
+  text-decoration: none;
+  transition: background 0.2s;
+}
+.links a:not(.cv):hover, .links a[aria-current] { background: var(--garnet); }
+.links a[aria-current] { font-weight: 700; }
+.links .cv {
+  height: 40px;
+  margin-left: 14px;
+  box-shadow: inset 0 0 0 2px var(--gold);
+  color: var(--gold);
+  font-weight: 700;
+}
+.links .cv:hover { background: var(--garnet); }
+.toggle { display: none; }
+
+@media (max-width: 960px) {
+  .toggle {
+    display: block;
+    height: 44px;
+    margin-right: -12px;
+    padding: 0 12px;
+    font-weight: 700;
+  }
+  .links {
+    position: absolute;
+    top: 60px;
+    right: 0;
+    left: 0;
+    flex-direction: column;
+    align-items: stretch;
+    height: auto;
+    max-height: calc(100svh - 60px);
+    padding-block: 8px 20px;
+    overflow: auto;
+    background: var(--navy);
+    visibility: hidden;
+    clip-path: inset(0 0 100% 0);
+    transition: clip-path 0.3s, visibility 0.3s;
+  }
+  .links[data-open] {
+    visibility: visible;
+    clip-path: inset(0);
+  }
+  .links a {
+    height: auto;
+    padding: 12px var(--gutter);
+    font-family: var(--display);
+    font-size: 2rem;
+    font-weight: 800;
+    font-stretch: 58%;
+    text-transform: uppercase;
+    line-height: 1.2;
+  }
+  .links .cv { justify-content: center; height: auto; margin: 14px var(--gutter) 0; }
+}

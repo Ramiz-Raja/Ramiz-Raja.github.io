@@ -1,0 +1,56 @@
+.football { position: relative; }
+.tifo { position: relative; z-index: 1; height: 270svh; }
+.frame { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+.title {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 30svh var(--gutter) clamp(40px, 9svh, 96px);
+  background: linear-gradient(transparent, rgb(7 11 40 / 0.86) 62%);
+}
+.title :global(.headline) { font-size: clamp(5.4rem, min(21vw, 36svh), 24rem); }
+.title :global(.lede) { margin-top: 1.4rem; }
+.closing {
+  position: absolute;
+  left: 0;
+  bottom: clamp(32px, 7svh, 72px);
+  max-width: min(100%, 25em);
+  padding: 1.2rem 2rem 1.2rem var(--gutter);
+  background: var(--navy);
+}
+
+.locker {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+.rail { position: relative; min-height: min(100svh, 900px); }
+.lessons {
+  align-self: center;
+  padding: clamp(72px, 8vw, 130px) var(--gutter) clamp(72px, 8vw, 130px) clamp(8px, 3vw, 48px);
+}
+.lessons h3 {
+  max-width: 14em;
+  font-family: var(--display);
+  font-size: clamp(2.7rem, 5vw, 5.2rem);
+  font-weight: 850;
+  font-stretch: 50%;
+  line-height: 0.94;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.lessons ul { display: grid; gap: 1.6rem; margin-top: 2.4rem; }
+.lessons h4 { font-size: 1.25rem; color: var(--gold); }
+.lessons li p { max-width: 32em; }
+.number { margin-top: 2.4rem; padding-top: 1.2rem; border-top: 1px solid rgb(255 255 255 / 0.3); max-width: 32em; }
+
+@media (prefers-reduced-motion: reduce) {
+  .tifo { height: 200svh; }
+  .frame { position: relative; height: 200svh; }
+  .title { bottom: 100svh; }
+}
+
+@media (max-width: 960px) {
+  .closing { right: 0; bottom: 0; max-width: none; padding-bottom: 1.8rem; padding-right: var(--gutter); }
+  .locker { grid-template-columns: 1fr; }
+  .rail { min-height: 0; aspect-ratio: 1; max-height: 600px; width: 100%; }
+  .lessons { padding: 8px var(--gutter) 80px; }
+}

@@ -1,0 +1,188 @@
+:root {
+  --night: #070b28;
+  --navy: #0b1036;
+  --blue: #0b459b;
+  --blue-deep: #093a84;
+  --garnet: #930d43;
+  --garnet-deep: #5d0729;
+  --crimson: #d92b4b;
+  --gold: #f7c744;
+  /* Reading text: the same gold, a touch lighter so long lines stay easy on the eye. */
+  --gold-soft: #fbd772;
+
+  --gutter: clamp(20px, 4.4vw, 72px);
+  --display: var(--font-display), "Arial Narrow", sans-serif;
+  --body: var(--font-body), system-ui, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--night);
+  color: var(--gold-soft);
+  scroll-behavior: smooth;
+  scroll-padding-top: 88px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--body);
+  font-size: 1.125rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+h1, h2, h3, h4, p, ul, ol, dl, dd, figure {
+  margin: 0;
+  padding: 0;
+}
+ul, ol { list-style: none; }
+img, svg, canvas { display: block; }
+img { max-width: 100%; height: auto; }
+a { color: inherit; }
+button, input, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; background: none; border: 0; padding: 0; }
+
+:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: var(--crimson);
+  color: #fff3c4;
+}
+
+.headline {
+  font-family: var(--display);
+  font-size: clamp(5.2rem, 15.5vw, 17rem);
+  font-weight: 900;
+  color: var(--gold);
+  line-height: 0.8;
+  text-transform: uppercase;
+  font-stretch: 50%;
+  perspective: 700px;
+}
+.headline .line { display: block; width: max-content; white-space: nowrap; }
+.headline i { display: inline-block; font-style: normal; transform-origin: 50% 60%; }
+
+/* Every section opens the same way: the title at full height, what it is about at its foot. */
+.head {
+  display: grid;
+  grid-template-columns: auto minmax(0, 30rem);
+  align-items: end;
+  justify-content: space-between;
+  gap: 1.8rem clamp(32px, 6vw, 110px);
+}
+.subhead {
+  font-family: var(--display);
+  font-size: clamp(2.7rem, 5.4vw, 5.6rem);
+  text-wrap: balance;
+  font-weight: 850;
+  font-stretch: 50%;
+  line-height: 0.92;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+/* Each section is one jersey colour, pleated like cloth, with a broad light falling across it. */
+.blue { --ground: #0c49a4; --ground-2: #0a3f8f; --light: rgb(66 140 255 / 0.3); }
+.garnet { --ground: #990e47; --ground-2: #850b3d; --light: rgb(255 74 120 / 0.22); }
+.sheet.blue, .sheet.garnet {
+  background:
+    radial-gradient(75vw 56vh at 84% 56vh, var(--light), transparent),
+    repeating-linear-gradient(90deg, var(--ground), var(--ground-2) calc(100% / 12));
+}
+.stripes {
+  position: absolute;
+  z-index: 1;
+  right: 0;
+  left: 0;
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  height: clamp(80px, 11vw, 170px);
+  pointer-events: none;
+}
+.stripes--fall { top: 0; }
+.stripes--rise { bottom: calc(100% - 1px); }
+.stripes span { background: linear-gradient(90deg, var(--ground), var(--ground-2)); transform: scaleY(0); }
+.stripes--fall span { transform-origin: top; }
+.stripes--rise span { transform-origin: bottom; }
+
+/* Reading text grows a little on very wide screens. */
+@media (min-width: 1700px) {
+  html { font-size: 112.5%; }
+}
+
+.lede {
+  font-size: clamp(1.2rem, 1.65vw, 1.55rem);
+  line-height: 1.45;
+  max-width: 34em;
+  text-wrap: pretty;
+}
+
+.sheet {
+  position: relative;
+  z-index: 1;
+  /* Tilted 3D pieces reach past the edges. Clip sideways only, so stripes can still rise above. */
+  overflow-x: clip;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 0 1.5em;
+  font-weight: 700;
+  text-decoration: none;
+  background: var(--garnet);
+  color: var(--gold);
+  box-shadow: inset 0 0 0 2px var(--gold);
+  transition: background 0.2s, box-shadow 0.2s;
+}
+.btn:hover { background: var(--blue-deep); box-shadow: inset 0 0 0 4px var(--gold); }
+.btn--line {
+  background: rgb(7 11 40 / 0.72);
+}
+
+.skip {
+  position: fixed;
+  z-index: 100;
+  top: 8px;
+  left: 8px;
+  padding: 10px 16px;
+  background: var(--navy);
+  color: var(--gold);
+  font-weight: 700;
+  transform: translateY(-200%);
+}
+.skip:focus { transform: none; }
+
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 960px) {
+  .head { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

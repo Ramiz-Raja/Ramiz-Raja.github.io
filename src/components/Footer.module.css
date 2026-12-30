@@ -1,0 +1,22 @@
+.footer { padding: clamp(48px, 6vw, 88px) var(--gutter) 24px; }
+.close { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px 48px; }
+.whistle {
+  font-family: var(--display);
+  font-size: clamp(3.4rem, 8.4vw, 9rem);
+  font-weight: 900;
+  font-stretch: 50%;
+  line-height: 0.86;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.small {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.4rem 2.5rem;
+  margin-top: clamp(40px, 5vw, 72px);
+  padding-top: 20px;
+  border-top: 1px solid rgb(247 199 68 / 0.5);
+  font-size: 0.95rem;
+}

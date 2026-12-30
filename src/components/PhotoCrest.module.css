@@ -1,0 +1,57 @@
+.track {
+  position: absolute;
+  inset: 0 0 0 30%;
+  pointer-events: none;
+}
+.stick {
+  --t: 0;
+  --soft: linear-gradient(98deg, transparent 12%, rgb(0 0 0 / 0.14) 30%, rgb(0 0 0 / 0.5) 54%, rgb(0 0 0 / 0.86) 76%, #000 92%);
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  min-height: 600px;
+  overflow: hidden;
+}
+/* Half blue, half garnet, like the club's centenary shirt, with one soft change between them. */
+.cloth, .garnet {
+  position: absolute;
+  inset: 0;
+  /* It also melts away above and below, so the scene has no edge as it scrolls in and out. */
+  mask: var(--soft), linear-gradient(transparent 2%, #000 34%, #000 66%, transparent 98%);
+  mask-composite: intersect;
+}
+.cloth { background: var(--garnet); }
+.photo { position: absolute; inset: 0; opacity: calc(1 - var(--t)); }
+.photo img {
+  --size: max(112vh, 74vw);
+  position: absolute;
+  top: clamp(72px, 9vh, 110px);
+  left: 54%;
+  width: var(--size);
+  max-width: none;
+  height: auto;
+  margin-left: calc(var(--size) / -2);
+}
+.crest {
+  --badge: min(62svh, 34vw);
+  position: absolute;
+  top: calc(50% + 30px);
+  left: 54%;
+  width: var(--badge);
+  height: auto;
+  margin: calc(var(--badge) / -2) 0 0 calc(var(--badge) / -2);
+  opacity: var(--t);
+}
+.cards { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* The canvas now draws both pictures. */
+.stick[data-live] .photo, .stick[data-live] .crest { opacity: 0; }
+
+@media (max-width: 960px) {
+  .track { position: relative; inset: auto; height: 210svh; margin-top: 24px; }
+  .stick { min-height: 0; }
+  .photo img { --size: min(176vw, 118svh); top: max(76px, calc(50% - var(--size) * 0.33)); left: 50%; }
+  .crest { --badge: min(70vw, 62svh); left: 50%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .track { height: 100svh; }
+}

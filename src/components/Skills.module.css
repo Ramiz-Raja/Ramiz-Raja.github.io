@@ -1,0 +1,145 @@
+.skills {
+  padding: clamp(96px, 12vw, 180px) var(--gutter) clamp(80px, 9vw, 140px);
+}
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+  gap: clamp(32px, 5vw, 88px);
+  align-items: center;
+  margin-top: clamp(24px, 3vw, 48px);
+}
+/* Everything about the pitch follows its width: the depth of the view, the shirts, and the room it
+   needs below, because the near edge swings down towards you as it tips. It also stays within one screen. */
+.stand {
+  --look: 0deg;
+  --w: min(48vw, max(80svh, 460px));
+  perspective: calc(var(--w) * 1.87);
+  perspective-origin: 50% 10%;
+}
+.pitch {
+  --tilt: 40deg;
+  --turn: 0deg;
+  position: relative;
+  width: var(--w);
+  aspect-ratio: 1 / 1.16;
+  margin: calc(var(--w) * -0.02) auto calc(var(--w) * 0.12);
+  transform: rotateX(var(--tilt)) rotateZ(calc(var(--turn) + var(--look)));
+  transform-style: preserve-3d;
+  transition: transform 0.25s ease-out;
+  background: repeating-linear-gradient(#07265e 0 10%, #0a3074 10% 20%);
+  outline: 3px solid var(--gold);
+  box-shadow: 0 0 0 14px #051c48;
+}
+.lines, .passes { position: absolute; inset: 0; width: 100%; height: 100%; }
+.lines { fill: none; stroke: rgb(255 255 255 / 0.6); stroke-width: 0.35; }
+.passes line { stroke: var(--gold); stroke-width: 4; stroke-dasharray: 1; animation: pass 0.6s both; }
+@keyframes pass { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+
+.pitch ul { position: absolute; inset: 0; }
+.pitch ul, .pitch li { transform-style: preserve-3d; }
+.pitch li { position: absolute; }
+.shade {
+  position: absolute;
+  width: calc(var(--w) * 0.11);
+  aspect-ratio: 2;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(1 6 26 / 0.75), transparent);
+}
+/* Players stand upright: each one undoes the tilt and turn of the grass. */
+.player {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  transform: translateX(-50%) rotateZ(calc((var(--turn) + var(--look)) * -1)) rotateX(calc(var(--tilt) * -1));
+  transform-origin: 50% 100%;
+  transition: opacity 0.3s;
+}
+.runner { display: grid; justify-items: center; gap: 4px; }
+.runner svg {
+  width: calc(var(--w) * 0.157);
+  transition: transform 0.25s cubic-bezier(0.2, 0.9, 0.2, 1.3);
+}
+.label {
+  padding: 1px 9px;
+  background: var(--navy);
+  font-size: clamp(0.8rem, 1.15vw, 1rem);
+  font-weight: 700;
+  white-space: nowrap;
+  transition: background 0.2s;
+}
+.player:hover svg, .player[aria-pressed="true"] svg { transform: translateY(-9px) scale(1.1); }
+.player[aria-pressed="true"] .label { background: var(--garnet); box-shadow: inset 0 0 0 2px var(--gold); }
+.player[data-called] .label { background: var(--garnet); box-shadow: inset 0 0 0 2px var(--gold); }
+.player[data-dim] { opacity: 0.4; }
+
+.card { min-height: 17rem; }
+.who { display: flex; align-items: center; gap: 1.2rem; margin-bottom: 0.9rem; }
+.who svg { flex: none; width: clamp(112px, 11vw, 168px); }
+.role { font-weight: 650; }
+.card h3 {
+  margin: 0.2rem 0 0;
+  overflow-wrap: anywhere;
+  font-family: var(--display);
+  font-size: clamp(3rem, 5vw, 5rem);
+  font-weight: 880;
+  font-stretch: 50%;
+  line-height: 0.95;
+  color: var(--gold);
+}
+.played { margin-top: 0.8rem; font-weight: 700; }
+.played a { display: inline-block; padding: 0.3rem 0; text-underline-offset: 4px; }
+.team { margin-top: 1.2rem; }
+.team h4, .filter legend { font-size: 1.0625rem; color: var(--gold); }
+.team ol { columns: 2; margin-top: 0.4rem; counter-reset: n; }
+.team li { display: flex; align-items: center; counter-increment: n; break-inside: avoid; }
+.team li::before { content: counter(n); flex: 0 0 1.8rem; font-family: var(--display); font-weight: 800; color: var(--gold); }
+.team button { flex: 1; min-height: 32px; padding: 0 0.4rem; text-align: left; font-weight: 600; white-space: nowrap; }
+.team button:hover { background: var(--garnet-deep); }
+.team button[aria-pressed="true"] { background: var(--navy); box-shadow: inset 0 0 0 2px var(--gold); }
+.filter { margin: 1.6rem 0 0; padding: 1.4rem 0 0; border: 0; border-top: 1px solid rgb(247 199 68 / 0.5); }
+.filter legend { float: left; width: 100%; font-weight: 700; margin-bottom: 0.8rem; }
+.filter div { clear: both; display: flex; flex-wrap: wrap; gap: 8px; }
+.filter button {
+  min-height: 44px;
+  padding: 0 1rem;
+  background: var(--garnet-deep);
+  font-weight: 650;
+  transition: background 0.2s;
+}
+.filter button:hover { background: var(--navy); }
+.filter button[aria-pressed="true"] { background: var(--navy); box-shadow: inset 0 0 0 2px var(--gold); }
+
+.bench { margin-top: clamp(88px, 10vw, 150px); }
+.bench dl { margin-top: 1.8rem; }
+.bench dl > div {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+  gap: 0.2rem 2rem;
+  padding: 0.85rem 0;
+  border-top: 1px solid rgb(255 255 255 / 0.3);
+}
+.bench dt { font-weight: 700; }
+.bench dd { display: flex; flex-wrap: wrap; gap: 0.15rem 1.5rem; }
+.bench dd span { transition: opacity 0.3s; }
+.bench [data-dim] { opacity: 0.5; }
+.bench [data-called] { padding: 0 0.5rem; background: var(--navy); box-shadow: inset 0 0 0 2px var(--gold); font-weight: 700; }
+
+@media (max-width: 960px) {
+  .layout { grid-template-columns: minmax(0, 1fr); }
+  .stand { --w: calc(88vw - 1.76 * var(--gutter)); perspective: max(1300px, var(--w) * 2.6); }
+  .pitch { aspect-ratio: 1 / 1.62; margin: calc(var(--w) * -0.09) auto max(var(--w) * -0.06, var(--w) * 0.36 - 128px); }
+  .runner svg { width: calc(var(--w) * 0.14); }
+  .shade { width: calc(var(--w) * 0.12); }
+  .runner { gap: 2px; }
+  .label { padding: 0 6px; }
+  .bench dl > div { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .runner svg { width: 56px; }
+}
+/* The smallest phones: smaller shirts, so none covers the name above it. */
+@media (max-width: 370px) {
+  .runner svg { width: 44px; }
+  .label { font-size: 0.72rem; }
+}
